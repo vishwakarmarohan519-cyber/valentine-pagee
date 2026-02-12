@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>404 – or… Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fce1f3, #c9e7ff);
+      color: #222;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      padding: 24px 20px 32px;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 22px;
+      padding: 32px 24px 28px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.5s ease;
+    }
+
+    .card h1 {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+
+    .card h2 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 18px;
+      color: #555;
+    }
+
+    .muted {
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff7eb3, #ff758c);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 10px 20px rgba(255, 117, 140, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.3s ease;
+      min-width: 110px;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 24px rgba(255, 117, 140, 0.45);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 12px rgba(255, 117, 140, 0.3);
+    }
+
+    .btn-ghost {
+      background: #fff;
+      color: #ff5c8a;
+      border: 1px solid rgba(255, 92, 138, 0.25);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-ghost:hover {
+      background: #ffe5f0;
+      box-shadow: 0 10px 18px rgba(15, 23, 42, 0.12);
+    }
+
+    /* 404 + Valentine sections */
+
+    .section {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .section.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    #valentine-section h1 {
+      font-size: 2.1rem;
+      margin-bottom: 6px;
+    }
+
+    #valentine-section .emoji {
+      font-size: 2.2rem;
+      margin-bottom: 4px;
+    }
+
+    #agreement {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      text-align: left;
+      background: #fff5fa;
+      border-radius: 16px;
+      padding: 14px 14px 14px 18px;
+      border: 1px solid rgba(255, 138, 186, 0.4);
+      box-shadow: 0 10px 20px rgba(255, 138, 186, 0.22);
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.5s ease, max-height 0.5s ease;
+    }
+
+    #agreement.visible {
+      opacity: 1;
+      max-height: 200px;
+    }
+
+    #agreement ul {
+      list-style: none;
+      margin-top: 8px;
+      padding-left: 0;
+    }
+
+    #agreement li::before {
+      content: "•";
+      margin-right: 8px;
+      color: #ff4f88;
+    }
+
+    /* Confetti */
+
+    .confetti-piece {
+      position: fixed;
+      width: 8px;
+      height: 14px;
+      border-radius: 3px;
+      opacity: 0.9;
+      pointer-events: none;
+      animation: fall 5s linear forwards;
+      z-index: 50;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -100vh, 0) rotateZ(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(0, 100vh, 0) rotateZ(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Background animation on NO clicks */
+
+    body.bg-alt-1 {
+      background: radial-gradient(circle at top left, #ffe1ec, #d7fff6);
+    }
+
+    body.bg-alt-2 {
+      background: radial-gradient(circle at bottom right, #ffd6a5, #c8b6ff);
+    }
+
+    body.bg-alt-3 {
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 26px 18px 24px;
+      }
+
+      .card h1 {
+        font-size: 2.1rem;
+      }
+
+      #valentine-section h1 {
+        font-size: 1.8rem;
+      }
+
+      .btn-row {
+        gap: 10px;
+      }
+
+      button {
+        min-width: 100px;
+        padding: 9px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card" id="card">
+      <!-- 404 Screen -->
+      <div id="error-section" class="section active">
+        <h1>404</h1>
+        <p>Oops! The page you’re looking for seems to have taken a wrong turn.</p>
+        <p class="muted">But hey… maybe something sweeter is waiting on refresh.</p>
+        <div class="btn-row">
+          <button id="refresh-btn">Refresh</button>
+        </div>
+      </div>
+
+      <!-- Valentine Screen -->
+      <div id="valentine-section" class="section">
+        <div class="emoji" id="val-emoji">💌</div>
+        <h1>Will you be my Valentine?</h1>
+        <p>
+          I checked everywhere… turns out the only thing not missing is how much I like you.
+        </p>
+        <div class="btn-row" id="choice-buttons">
+          <button id="yes-btn">YES</button>
+          <button id="no-btn" class="btn-ghost">NO</button>
+        </div>
+
+        <div id="agreement">
+          <strong>By clicking YES you agree to:</strong>
+          <ul>
+            <li>Unlimited cuddles</li>
+            <li>Lifetime supply of bad puns</li>
+            <li>Mutual pizza stealing rights</li>
+          </ul>
+          <p style="margin-top: 6px;">Effective immediately. No backsies.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const errorSection = document.getElementById("error-section");
+    const valentineSection = document.getElementById("valentine-section");
+    const refreshBtn = document.getElementById("refresh-btn");
+    const yesBtn = document.getElementById("yes-btn");
+    const noBtn = document.getElementById("no-btn");
+    const choiceButtons = document.getElementById("choice-buttons");
+    const agreement = document.getElementById("agreement");
+    const emoji = document.getElementById("val-emoji");
+    const card = document.getElementById("card");
+
+    let noClickCount = 0;
+    let jumping = false;
+
+    // Transition from 404 to Valentine
+    refreshBtn.addEventListener("click", () => {
+      errorSection.classList.remove("active");
+      setTimeout(() => {
+        valentineSection.classList.add("active");
+      }, 120);
+    });
+
+    // YES behaviour
+    yesBtn.addEventListener("click", () => {
+      // Reveal the agreement message
+      agreement.classList.add("visible");
+
+      // Hide Yes/No buttons after 1s
+      setTimeout(() => {
+        if (choiceButtons) {
+          choiceButtons.style.opacity = "0";
+          choiceButtons.style.pointerEvents = "none";
+          choiceButtons.style.transition = "opacity 0.5s ease";
+        }
+      }, 1000);
+
+      // Trigger confetti for 5 seconds
+      launchConfetti(5_000);
+    });
+
+    // NO behaviour
+    noBtn.addEventListener("click", (e) => {
+      noClickCount++;
+      jumping = true;
+
+      // Change background gradient each click
+      cycleBackground(noClickCount);
+
+      // After two clicks, change emoji to a playful one
+      if (noClickCount >= 2) {
+        emoji.textContent = "😏";
+      }
+
+      moveButtonRandom(noBtn);
+    });
+
+    // Keep NO jumping if user tries to hover / click again
+    noBtn.addEventListener("mouseover", () => {
+      if (!jumping) return;
+      moveButtonRandom(noBtn);
+    });
+
+    // Move NO button to random position within the card
+    function moveButtonRandom(btn) {
+      const rect = card.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+
+      const padding = 24;
+
+      const maxX = rect.width - btnRect.width - padding;
+      const maxY = rect.height - btnRect.height - padding;
+
+      const randX = Math.max(
+        10,
+        Math.min(maxX, Math.random() * maxX)
+      );
+      const randY = Math.max(
+        10,
+        Math.min(maxY, Math.random() * maxY)
+      );
+
+      btn.style.position = "absolute";
+      btn.style.transition = "transform 0.2s ease, top 0.2s ease, left 0.2s ease";
+      btn.style.left = randX + "px";
+      btn.style.top = randY + "px";
+    }
+
+    // Background gradient cycling
+    function cycleBackground(count) {
+      document.body.classList.remove("bg-alt-1", "bg-alt-2", "bg-alt-3");
+      if (count % 3 === 1) {
+        document.body.classList.add("bg-alt-1");
+      } else if (count % 3 === 2) {
+        document.body.classList.add("bg-alt-2");
+      } else {
+        document.body.classList.add("bg-alt-3");
+      }
+    }
+
+    // Confetti generator
+    function launchConfetti(duration) {
+      const colors = ["#ff9a9e", "#ff5c8a", "#ffc371", "#fbc2eb", "#8fd3f4"];
+
+      const endTime = Date.now() + duration;
+
+      function frame() {
+        const now = Date.now();
+        if (now > endTime) return;
+
+        // Create a burst each frame
+        for (let i = 0; i < 12; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          piece.style.left = Math.random() * 100 + "vw";
+          piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+          piece.style.animationDuration = 3 + Math.random() * 2 + "s";
+          document.body.appendChild(piece);
+
+          // Cleanup
+          setTimeout(() => piece.remove(), 5500);
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      frame();
+    }
+  </script>
+</body>
+</html>
